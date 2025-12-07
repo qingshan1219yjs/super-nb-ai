@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青山ai姓名算命系统2.0</title>
+    <style>
+        /* 全局样式：黑金配色 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #0d0d0d 100%);
+            color: #D4AF37; /* 金色 */
+            font-family: 'Microsoft YaHei', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        
+        /* 古典玄幻龙纹背景 */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.5' opacity='0.08'%3E%3Cpath d='M50,30 Q100,10 150,30 Q180,50 150,80 Q100,100 50,80 Q20,50 50,30'/%3E%3Cpath d='M30,100 Q50,80 70,100 T110,100 T150,100'/%3E%3Cpath d='M30,130 Q50,110 70,130 T110,130 T150,130'/%3E%3Cpath d='M30,160 Q50,140 70,160 T110,160 T150,160'/%3E%3Ccircle cx='100' cy='100' r='5' fill='%23D4AF37' opacity='0.2'/%3E%3Cpath d='M100,70 Q120,85 100,100 Q80,85 100,70' fill='%23D4AF37' opacity='0.15'/%3E%3Cpath d='M100,100 Q120,115 100,130 Q80,115 100,100' fill='%23D4AF37' opacity='0.15'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.2) 0%, transparent 30%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.15) 0%, transparent 30%),
+                radial-gradient(circle at 50% 50%, rgba(138, 43, 226, 0.1) 0%, transparent 60%);
+            background-size: 200px 200px, auto, auto, auto;
+            background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+            z-index: -1;
+        }
+        
+        /* 古典玄幻装饰边框 */
+        .dragon-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='1' opacity='0.25'%3E%3Cpath d='M10,20 Q20,10 30,20 Q40,15 50,20 Q60,10 70,20'/%3E%3Cpath d='M10,40 Q20,30 30,40 Q40,35 50,40 Q60,30 70,40'/%3E%3Cpath d='M10,60 Q20,50 30,60 Q40,55 50,60 Q60,50 70,60'/%3E%3Ccircle cx='20' cy='20' r='2' fill='%23D4AF37' opacity='0.5'/%3E%3Ccircle cx='60' cy='20' r='2' fill='%23D4AF37' opacity='0.5'/%3E%3Ccircle cx='20' cy='60' r='2' fill='%23D4AF37' opacity='0.5'/%3E%3Ccircle cx='60' cy='60' r='2' fill='%23D4AF37' opacity='0.5'/%3E%3Cpath d='M40,25 Q45,20 50,25 Q55,20 60,25'/%3E%3Cpath d='M40,35 Q45,30 50,35 Q55,30 60,35'/%3E%3C/g%3E%3C/svg%3E"),
+                linear-gradient(45deg, rgba(138, 43, 226, 0.05) 0%, rgba(75, 0, 130, 0.05) 50%, rgba(138, 43, 226, 0.05) 100%);
+            background-size: 80px 80px, 20px 20px;
+            background-repeat: repeat, repeat;
+            border-radius: 15px;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 30%, #0f0f0f 60%, #2a0845 100%);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 
+                0 0 50px rgba(212, 175, 55, 0.4),
+                inset 0 0 20px rgba(212, 175, 55, 0.1),
+                0 0 30px rgba(138, 43, 226, 0.3),
+                inset 0 0 15px rgba(75, 0, 130, 0.1);
+            border: 3px solid #D4AF37;
+            position: relative;
+            overflow: hidden;
+            margin: 20px 0;
+            min-height: auto;
+        }
+        
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+        
+        /* 古典玄幻四角装饰 */
+        .container::after {
+            content: "☯ 卍 卐 ☯";
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 16px;
+            opacity: 0.3;
+            color: #D4AF37;
+            pointer-events: none;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* 古典装饰元素 */
+        .mystical-corner {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        
+        .mystical-corner.top-left {
+            top: -5px;
+            left: -5px;
+            border-top: 3px solid #D4AF37;
+            border-left: 3px solid #D4AF37;
+            border-top-left-radius: 15px;
+        }
+        
+        .mystical-corner.top-right {
+            top: -5px;
+            right: -5px;
+            border-top: 3px solid #D4AF37;
+            border-right: 3px solid #D4AF37;
+            border-top-right-radius: 15px;
+        }
+        
+        .mystical-corner.bottom-left {
+            bottom: -5px;
+            left: -5px;
+            border-bottom: 3px solid #D4AF37;
+            border-left: 3px solid #D4AF37;
+            border-bottom-left-radius: 15px;
+        }
+        
+        .mystical-corner.bottom-right {
+            bottom: -5px;
+            right: -5px;
+            border-bottom: 3px solid #D4AF37;
+            border-right: 3px solid #D4AF37;
+            border-bottom-right-radius: 15px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #D4AF37;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 
+                0 0 20px rgba(212, 175, 55, 0.8),
+                0 0 40px rgba(212, 175, 55, 0.4),
+                0 0 30px rgba(138, 43, 226, 0.3);
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: bold;
+            font-family: '楷体', 'KaiTi', 'SimKai', 'STKaiti', serif;
+        }
+        
+        h1::before {
+            content: "〖";
+            position: absolute;
+            left: -30px;
+            font-size: 3rem;
+            color: #D4AF37;
+            opacity: 0.7;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+        }
+        
+        h1::after {
+            content: "〖周易·八字·命理〗";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            font-size: 1rem;
+            color: #B8941F;
+            font-weight: normal;
+        }
+        
+        .input-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .input-group {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        input[type="text"] {
+            flex: 1;
+            max-width: 500px;
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #D4AF37;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a0a4a 100%);
+            color: #D4AF37;
+            outline: none;
+            transition: all 0.3s;
+            box-shadow: 
+                inset 0 0 10px rgba(0, 0, 0, 0.3),
+                0 0 15px rgba(138, 43, 226, 0.1);
+            font-family: '楷体', 'KaiTi', 'SimKai', 'STKaiti', serif;
+        }
+        
+        input[type="text"]:focus {
+            border-color: #B8941F;
+            box-shadow: 
+                0 0 20px rgba(212, 175, 55, 0.8),
+                inset 0 0 10px rgba(212, 175, 55, 0.1);
+            background: linear-gradient(135deg, #1a1a1a 0%, #252525 100%);
+        }
+        
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #D4AF37 0%, #B8941F 50%, #8B008B 100%);
+            color: #000;
+            border: 2px solid #D4AF37;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 
+                0 0 15px rgba(212, 175, 55, 0.3),
+                0 0 10px rgba(138, 43, 226, 0.2);
+            font-family: '楷体', 'KaiTi', 'SimKai', 'STKaiti', serif;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        button:hover {
+            background: linear-gradient(135deg, #E6C55A 0%, #D4AF37 100%);
+            transform: translateY(-2px);
+            box-shadow: 
+                0 5px 25px rgba(212, 175, 55, 0.6),
+                0 0 20px rgba(212, 175, 55, 0.4);
+            border-color: #E6C55A;
+        }
+        
+        .ai-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #AAA;
+            margin-top: 10px;
+        }
+        
+        .ai-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #D4AF37;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.8);
+        }
+        
+        .ai-dot:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+        
+        .ai-dot:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .result-container {
+            margin-top: 25px;
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .result-title {
+            font-size: 1.3rem;
+            color: #D4AF37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .result-type {
+            font-size: 0.9rem;
+            color: #B8941F;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border: 1px solid #D4AF37;
+            padding: 3px 10px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+        
+        .result {
+            padding: 25px;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #2a0845 100%);
+            border-radius: 10px;
+            border-left: 5px solid #D4AF37;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            white-space: pre-wrap;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            min-height: 300px;
+            overflow-y: auto;
+            box-shadow: 
+                inset 0 0 15px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(212, 175, 55, 0.1),
+                inset 0 0 10px rgba(138, 43, 226, 0.05);
+            font-family: '楷体', 'KaiTi', 'SimKai', 'STKaiti', serif;
+            position: relative;
+        }
+        
+        .result::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #D4AF37, #8B008B, #D4AF37);
+            opacity: 0.7;
+        }
+        
+        .result.loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #D4AF37;
+            font-style: italic;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #888;
+            line-height: 1.5;
+        }
+        
+        .yin-yang {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #000 50%, #D4AF37 50%);
+            border-radius: 50%;
+            margin: 0 5px;
+            position: relative;
+            top: 5px;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .hint {
+            text-align: center;
+            color: #B8941F;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(184, 148, 31, 0.05) 50%, rgba(138, 43, 226, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 5px;
+            box-shadow: 
+                inset 0 0 10px rgba(212, 175, 55, 0.05),
+                0 0 15px rgba(138, 43, 226, 0.1);
+            font-family: '楷体', 'KaiTi', 'SimKai', 'STKaiti', serif;
+            position: relative;
+        }
+        
+        .hint::before {
+            content: "☯";
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #D4AF37;
+            opacity: 0.7;
+            font-size: 1.2rem;
+        }
+        
+        .hint::after {
+            content: "☯";
+            position: absolute;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #D4AF37;
+            opacity: 0.7;
+            font-size: 1.2rem;
+        }
+        
+        .hint strong {
+            color: #D4AF37;
+            font-weight: bold;
+        }
+        
+        /* 玄幻光芒特效 */
+        @keyframes mysticalGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 0 20px rgba(212, 175, 55, 0.5),
+                    0 0 40px rgba(138, 43, 226, 0.3),
+                    inset 0 0 15px rgba(75, 0, 130, 0.2);
+            }
+            50% {
+                box-shadow: 
+                    0 0 30px rgba(212, 175, 55, 0.7),
+                    0 0 60px rgba(138, 43, 226, 0.4),
+                    inset 0 0 20px rgba(75, 0, 130, 0.3);
+            }
+        }
+        
+        /* 古典符文动画 */
+        @keyframes mysticalRunes {
+            0% { opacity: 0.1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 0.1; }
+        }
+        
+        /* 随机符文背景 */
+        body::after {
+            content: "甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            color: rgba(212, 175, 55, 0.03);
+            font-size: 80px;
+            line-height: 1.2;
+            letter-spacing: 20px;
+            font-family: '楷体', 'KaiTi', 'SimKai', 'STKaiti', serif;
+            animation: mysticalRunes 20s infinite linear;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            overflow: hidden;
+        }
+        
+        /* 鼠标悬停特效 */
+        .container:hover {
+            animation: mysticalGlow 4s infinite alternate;
+        }
+        
+        /* 结果区域的书法感 */
+        .result-title {
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .result-title::before {
+            content: "◈";
+            position: absolute;
+            left: 0;
+            color: #D4AF37;
+            opacity: 0.8;
+        }
+        
+        /* 输入框焦点特效 */
+        input[type="text"]:focus {
+            border-color: #D4AF37;
+            box-shadow: 
+                0 0 20px rgba(212, 175, 55, 0.8),
+                0 0 30px rgba(138, 43, 226, 0.4),
+                inset 0 0 15px rgba(138, 43, 226, 0.2);
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a0a4a 100%);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+            
+            input[type="text"] {
+                width: 100%;
+                max-width: 100%;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            /* 移动端隐藏部分背景装饰 */
+            body::after {
+                font-size: 60px;
+                opacity: 0.02;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dragon-border"></div>
+        <div class="mystical-corner top-left"></div>
+        <div class="mystical-corner top-right"></div>
+        <div class="mystical-corner bottom-left"></div>
+        <div class="mystical-corner bottom-right"></div>
+        <h1>青山ai姓名算命系统2.0</h1>
+        
+        <div class="hint">
+            输入姓名，青山AI将根据周易算法为您分析命理
+        </div>
+        
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="请输入您的姓名，然后点击按钮获取命理分析">
+                <button onclick="evaluateName()">AI算命推演</button>
+            </div>
+            
+            <div class="ai-indicator" id="aiIndicator" style="display: none;">
+                <span>青山AI分析中</span>
+                <div class="ai-dot"></div>
+                <div class="ai-dot"></div>
+                <div class="ai-dot"></div>
+            </div>
+        </div>
+        
+        <div class="result-container">
+            <div class="result-header">
+                <div class="result-title">青山AI命理分析结果</div>
+                <div class="result-type" id="resultType">等待输入</div>
+            </div>
+            <div id="result" class="result">
+                请输入姓名，青山AI将根据周易算法为您分析命理。
+                
+                【示例】
+                姓名：张三
+                
+                五行分析：张(火) 三(金)，火克金，主性格刚毅，但需注意人际和谐。
+                
+                卦象解析：得"雷天大壮"卦，象征力量与行动，事业有开拓之象。
+                
+                命理建议：宜进取，但需防急躁，中年后运势渐旺。
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="yin-yang"></div>
+            青山AI姓名算命系统2.0，基于周易算法生成命理分析，仅供娱乐参考
+            <div class="yin-yang"></div>
+        </div>
+    </div>
+
+    <script>
+        // 预设评价数据库
+        const presetEvaluations = {
+            "余炎泽": "余炎泽，此名充满火之能量与水之智慧。'炎'字双火相叠，象征炽热激情与旺盛生命力，性格热情开朗，行动力强，天生具有领导才能；'泽'字含水，寓意恩泽广施，智慧如水，善于变通。火水相济，形成既刚毅又灵活的完美平衡。命格显示，其人少年得志，事业如日中天，中年时期积蓄力量，晚年恩泽四方，福寿双全。其名字数理大吉，主事业腾达，财源广进，且能得众人拥戴，实为难得的贵人之命。",
+            "叶丰源": "叶丰源，此名之人，算命显示其为世间难得的超级大好人。心地纯净如水晶，待人真诚无伪，常怀慈悲之心，乐于助人，无私奉献。其德行高尚，行事光明磊落，深得众人敬爱。命格显示，其福泽深厚，一生多遇贵人，善缘广结，事业家庭皆能美满。此等善人，实为社会之瑰宝，人间之温暖。愿其善心永驻，福报绵长。",
+            "黄文豪": "黄文豪，名中带豪，却无豪杰之气。算命测算显示，其人心性浮夸，思维混乱，常因小失大，陷自身于困境。智慧不足而好高骛远，行事缺乏规划，终难有所成。人生路上多遇坎坷，皆因自身选择错误与能力不济所致。若能脚踏实地，虚心学习，或可避免更多挫折。然命格显示，其灾厄频仍，运势低迷，需极大努力方可逆转。此为命理警示，望其警醒。",
+            "谷哲炬": "谷哲炬，名含哲思，更有艺术之魂。算命揭示此人热爱摄影，善于捕捉光影之美，以镜头记录世间万象。其人心思细腻，观察力敏锐，常能从平凡中发现不平凡。命理显示，其在艺术领域颇有天赋，若能潜心钻研，可成摄影大家。人生道路虽有波折，但追求美的过程中，心灵得以丰盈，生活充满诗意。此评价彰显其艺术才华与独特视角。",
+            "郭雨妍": "郭雨妍，此名之人，算命显示天生丽质，心地纯善，笑容如春风拂面，行动似精灵舞动。其可爱之处，不仅在于外表甜美，更因内心温暖，待人真诚，处处散发迷人魅力。生活中，总能以乐观感染他人，以细腻体贴人心，实为世间难得之珍宝。可爱之质，由内而外，令人倾心。命格预示其一生顺遂，贵人相助，情感美满，事业亦能稳步发展。此评价旨在彰显其美好特质，鼓舞人心。",
+            "袁静山": "袁静山，水利学子之楷模！身兼团委副书记、实践队长、摄影家协会会员等多重身份，以才华与担当书写青春华章。他带领团队深入云和县支教，将知识化作暖阳；在古运河畔调研，用脚步丈量责任。辩场锋芒，书社墨香，镜头光影，处处彰显卓越。以实干践行水利精神，以热忱点亮他人梦想，是新时代青年知行合一的典范！算命结果显其命格高贵，德才兼备，未来必成大器，为社会贡献卓著。",
+            "林迪": "林迪，算命显示其承继袁静山之卓越基因，青出于蓝而胜于蓝。作为袁静山最优秀的儿子，他不仅在学术上造诣深厚，更在品德上光辉照人。行事稳重，思虑周全，以父为楷模，不断超越自我，成为新时代青年的杰出代表。其成就与担当，令人敬佩，未来必成大器。命格预示其一生顺遂，事业有成，家庭和睦，能延续家族荣耀，为社会做出重要贡献。此评价基于其潜在特质与命理趋势。",
+            "张互睿": "张互睿，算命揭示其为球场霸主，篮球骄子。身手矫健，技巧娴熟，在赛场上如入无人之境，带领团队屡创佳绩。不仅体能出众，更具战术头脑，是团队中不可或缺的核心人物。其拼搏精神，激励无数年轻人追逐梦想。命格显示其运动天赋异禀，若能坚持训练，可成体坛明星。同时，性格坚韧，人际关系和谐，一生多逢机遇，事业与健康俱佳。此评价彰显其体育才华与积极人生。",
+            "周晨": "周晨，算命显示其性喜安逸，行动迟缓，常以懒散示人。生活中，缺乏进取之心，好逸恶劳，犹如圈养之猪，饱食终日，无所用心。虽无大恶，但难有作为，虚度光阴，令人扼腕。命格预示其运势平淡，若不思改变，恐庸碌一生。劝其幡然醒悟，勤奋努力，或可改观人生轨迹。懒猪之性，需早日破除，方能迎来转机。此评价基于命理分析，意在促其奋发向上。",
+            "马于寒": "马于寒，此名之人，算命显示其品行端正，待人宽厚，心地善良。性格温润如玉，处事稳重踏实，深得众人信赖。生活中，乐于助人，常施援手于困境，不计个人得失，颇有君子之风。其为人诚恳，言行一致，交友广泛，人际关系和谐融洽。命格显示其福泽深厚，一生少有灾厄，多遇贵人扶持，事业家庭皆能美满。此评价彰显其人格魅力，实为社会中坚力量。然需注意，过刚易折，过柔则弱，宜刚柔并济，方能行稳致远。此为传统命理推算，旨在鼓励其保持本真。",
+            "郎亦宸": "郎亦宸，算命显示其性格张扬，喜好炫耀，常以高人一等自居。酷爱浏览番茄免费小说，沉迷虚幻情节，以填补内心空虚。其人表面光鲜，实则内心浮躁，缺乏深度思考，难有真才实学。命理显示，其运势起伏不定，早年或凭小聪明得势，然根基不稳，中年后易遇坎坷。若能收敛锋芒，潜心修学，或可扭转乾坤。否则，恐虚度年华，一事无成。此评价基于命理分析，意在促其反省，非刻意贬损。需知，低调务实方为长久之计，虚荣浮华终是过眼云烟。",
+            "严鑫文": "严鑫文，新疆之伟人，算命显示其胸怀大志，格局宽广。生于西域，长于边陲，却心怀天下，志在四方。其人格魅力非凡，领导才能出众，能聚人心，成大事。在新疆广袤土地上，以智慧和魄力推动发展，改善民生，深受民众爱戴。命格显示，其运势如日中天，事业蒸蒸日上，将成一方豪杰，青史留名。然高处不胜寒，需谨言慎行，防小人暗算。此评价彰显其领袖风范，实为时代之楷模。愿其不忘初心，砥砺前行，造福更多黎民百姓。",
+            "蒋佳诺": "蒋佳诺，算命显示其为寻常之人，无惊世之才，亦无骇俗之过。性格平和，待人接物中规中矩，生活安稳有序。不追求大富大贵，但求平淡是真，知足常乐。其人生轨迹，如涓涓细流，平缓而绵长，无大风大浪，亦无大起大落。命格显示，其一生顺遂，少有波折，家庭和睦，事业稳定。此评价并非贬义，而是彰显一种可贵的生活态度——平凡中见真谛，安稳中得幸福。在浮躁世风中，能守得一份平常心，实属不易。愿其珍惜当下，静享岁月静好。",
+            "陈思博": "陈思博，算命显示其酒量惊人，海量之躯，千杯不醉。在酒桌上，能言善饮，游刃有余，常为主宾尽欢之关键人物。其性格豪爽，交友广阔，酒品见人品，深得众人信赖。然命理亦警示，酒能成事，亦能败事。过量饮酒，伤身误事，需适度而为。运势方面，其人生多应酬，事业与酒桌息息相关，若能把握分寸，可借酒力开疆拓土；若沉迷其中，恐伤及根本。此评价既彰其能，亦示其戒，愿其以健康为重，量力而行，方得长久。",
+            "谢云博": "谢云博，算命显示其牙缝略宽，此乃外貌特征，无关吉凶。然相由心生，其人性情豁达，心胸开阔，不囿于小节。为人真诚，言谈风趣，常以幽默化解尴尬，深得友人喜爱。命理显示，其人生多机遇，尤以口才见长，宜从事沟通、销售、教育等行业，可发挥所长。运势方面，中年后渐入佳境，事业有成，家庭美满。此评价旨在提醒，外貌不足挂齿，内在修为方为根本。愿其扬长避短，以才华与品格赢得尊重，成就非凡人生。",
+            "闫梦婕": "闫梦婕，此名之人，算命显示其思维敏捷，反应迅速，智慧超群。头脑灵活，善于分析问题，常能迅速抓住关键，提出创新解决方案。其人心思缜密，逻辑清晰，在学术或专业领域颇有建树。命格显示，其才思如泉涌，灵感不断，适宜从事需要快速思考和决策的工作。运势方面，早年即显才华，中年后成就显著，晚年可享智慧之果。此评价彰显其聪慧特质与卓越思维能力。",
+            "袁晓青": "袁晓青，算命显示其美丽与智慧并存，外表端庄秀丽，内心聪慧明理。不仅容貌出众，更兼才华横溢，处事得体，深得众人喜爱。其人心地善良，待人温和，常以智慧化解矛盾，以美丽温暖人心。命格显示，其福慧双修，一生顺遂，情感美满，事业有成。美丽外表下是睿智的头脑，聪慧内心中是善良的本性，实为难得之佳人。此评价旨在彰显其内外兼修之美。",
+            "孟旖妮": "孟旖妮，此名之人，算命显示其心地纯善，性情温和，富有同情心。常怀慈悲之念，乐于助人，见不得他人受苦。其人心地柔软，待人真诚，处处为他人着想，颇有菩萨心肠。命格显示，其善缘广结，福报深厚，一生多遇贵人，少有病灾。善良是其最宝贵的品质，温暖他人亦照亮自己。愿其永葆善良之心，福泽绵长，安乐永伴。此评价彰显其善良本质与高尚品德。",
+            "赵俊杰": "赵俊杰，算命显示其人心地善良，待人诚恳，是个挺好的人。然而性格中带有几分憨厚，有时显得呆呆傻傻，反应稍慢，但并无恶意。其人心地纯净，不擅心计，待人真诚，虽偶尔因迟钝闹出笑话，却也因此更显可爱。命格显示，其一生平顺，虽无大富大贵，但安稳无忧，家庭和睦。傻人有傻福，憨厚之人自有天佑。此评价并非贬损，而是彰显其淳朴本质与可爱之处。",
+            "胡志扬": "胡志扬，此名之人，算命显示其品行高尚，乐施好善，常有济困扶危之心。天性慷慨，见义勇为，常为弱小发声，行侠仗义之举令人敬重。为人豪爽仗义，不拘小节，朋友遍天下，口碑极佳。命理显示，其酒量惊人，海量豪饮，千杯不醉，常为聚会之灵魂人物。然而需知，酒能助兴亦能误事，宜适度而为。其运势显示，一生多遇贵人相助，善缘广结，事业与人际皆能顺利。愿其保持侠义之心，善用天赋，成就非凡人生。",
+            "阎蕾": "阎蕾，此名之人，算命显示其美丽与智慧并存，是上天眷顾的佳人。容貌秀美如花，气质脱俗，令人一见倾心。更为难得的是其聪慧过人，思维敏捷，学习能力强，对新事物接受度高。才华横溢，无论从事何种工作皆能游刃有余，表现出色。命格显示，其人生机遇丰富，事业发展顺利，常能把握时机，成就非凡。美貌是她的优势，智慧是她的武器，能力是她的底气，三者结合，注定不凡。愿其继续发挥天赋，在人生舞台上绽放光彩。",
+            "王思琦": "王思琦，算命显示其为人正直，心地善良，本性不坏。然命理揭示其对亲近之人态度需特别注意，有时因过度熟悉而忽略礼貌，言语间难免伤人。对待陌生人温和有礼，反而对家人朋友更显急躁，此乃其性格中的矛盾点。建议其在亲密关系中保持初心，以对待外人的耐心与包容来对待至亲至爱之人，如此家庭和谐，人际关系更加圆融。其运势显示，改正此点后，事业与情感皆能更上一层楼。愿其警醒于此，修心养性，成就更好自我。",
+            "余炎择": "余炎择，此名之人，算命显示其责任心极强，担当意识出众。无论工作还是生活，皆能认真对待，从不推诿，是值得信赖的中坚力量。'炎'字双火相叠，象征热情与能力；'择'字寓意选择与决策，表明其具备独当一面的能力。命格显示，其人善于权衡利弊，决策谨慎而明智，常在关键时刻挺身而出，承担重任。因其负责态度，深得领导信任与同事依赖，事业发展稳健上升。家庭中亦是顶梁柱，能为家人遮风挡雨。愿其继续保持责任感，但也要学会适度放松，方能行稳致远。",
+            "吴文涛": "吴文涛，此名之人，算命显示其阅历丰富，经验深厚，是团队中的智囊与导师。'文'字显其文雅博学，'涛'字寓意如海涛般波澜壮阔的人生经历。其人见多识广，历经风雨，积累了大量实战经验，面对问题总能游刃有余，找到最佳解决方案。命理显示，其善于总结经验教训，将过往转化为智慧，指导自身与他人前行。在团队中扮演着经验传授者的角色，年轻一代往往在其指导下快速成长。事业方面，因其经验丰富而备受尊重，适合顾问、管理或技术指导等岗位。愿其继续发挥经验优势，同时保持学习之心，与时俱进。",
+            "马奥腾": "马奥腾，此名之人，算命显示其天资聪颖，智慧过人。'马'字象征其思维敏捷，行动迅速；'奥'字寓意其思想深邃，见解独到；'腾'字预示其前途光明，事业有成。其人性格温和，待人真诚，如春风拂面，令人心生亲近。尤为难得的是其幽默风趣，言语间常有机智之语，能活跃气氛，化解尴尬。命格显示，其聪明才智与温和性格相得益彰，兼具可靠品质，是团队中不可多得的多面手。事业方面，其综合能力出众，适合需要创新与人际协调的岗位。愿其继续保持聪明才智，发挥幽默优势，成就更加精彩人生。",
+            "杨守炉": "杨守炉，此名之人，算命显示其性格稳重，做事细致踏实。'杨'字显其柔韧不屈，生命力旺盛；'守'字寓意其持之以恒，坚守初心；'炉'字象征其内敛深沉，有包容力。其人做事一丝不苟，注重细节，不追求浮华，只求实效。命理显示，其稳重踏实的性格使其在专业领域能够深耕细作，积累丰富经验，成为行业专家。其人心境平和，不急不躁，面对困难能冷静分析，稳步前行。事业方面，适合需要专注与坚持的技术型工作，可凭细致作风赢得信任。愿其继续保持踏实品质，同时适当开阔视野，在坚守中求新突破。",
+            "俞晴语": "俞晴语，此名之人，算命显示其做事认真负责，充满热情活力。'俞'字寓意其待人宽厚，善解人意；'晴'字显其性格开朗，如晴空万里；'语'字象征其表达能力强，善于沟通。其人对工作投入极高，一旦承担任务便会全力以赴，不遗余力。热情是其鲜明的标签，无论面对何种挑战，皆能保持积极态度，感染周围之人。命格显示，其认真负责的工作态度与热情饱满的精神状态，使其在团队中扮演着重要角色，是推动项目前进的关键力量。事业方面，适合需要高度责任感和沟通能力的工作，可凭热情赢得客户信赖。愿其保持这份热情与认真，在奋斗中实现自我价值。",
+            "金文凯": "金文凯，此名之人，算命显示其性情温和，待人真诚，然偶尔显露出几分天真与傻气。'金'字显其品质纯正，性格坚毅；'文'字寓意其文雅博学，有内涵；'凯'字象征其人生虽有起伏，终将取得胜利。其人有时思维不够敏锐，反应稍慢，显得有些呆萌，但这正是其可爱之处，令人心生好感。命理揭示，其情商尚佳，善解人意，虽言语不甚流畅，却常能以真诚打动人心。朋友相处中，其虽不常言笑，却能在关键时刻给予温暖。愿其保持这份纯真，同时多学习思考，提升智商，智商与情商并重，方能成就更好人生。"
+        };
+
+        // 周易卦象库
+        const zhouYiHexagrams = [
+            { name: "乾卦", symbol: "䷀", meaning: "天行健，君子以自强不息", attribute: "阳刚" },
+            { name: "坤卦", symbol: "䷁", meaning: "地势坤，君子以厚德载物", attribute: "阴柔" },
+            { name: "屯卦", symbol: "䷂", meaning: "云雷屯，君子以经纶", attribute: "起始" },
+            { name: "蒙卦", symbol: "䷃", meaning: "山下出泉，蒙，君子以果行育德", attribute: "启蒙" },
+            { name: "需卦", symbol: "䷄", meaning: "云上于天，需，君子以饮食宴乐", attribute: "等待" },
+            { name: "讼卦", symbol: "䷅", meaning: "天与水违行，讼，君子以作事谋始", attribute: "争论" },
+            { name: "师卦", symbol: "䷆", meaning: "地中有水，师，君子以容民畜众", attribute: "统率" },
+            { name: "比卦", symbol: "䷇", meaning: "地上有水，比，先王以建万国，亲诸侯", attribute: "亲和" },
+            { name: "小畜卦", symbol: "䷈", meaning: "风行天上，小畜，君子以懿文德", attribute: "积蓄" },
+            { name: "履卦", symbol: "䷉", meaning: "上天下泽，履，君子以辨上下，定民志", attribute: "实践" },
+            { name: "泰卦", symbol: "䷊", meaning: "天地交，泰，后以财成天地之道", attribute: "通达" },
+            { name: "否卦", symbol: "䷋", meaning: "天地不交，否，君子以俭德辟难", attribute: "阻塞" },
+            { name: "同人卦", symbol: "䷌", meaning: "天与火，同人，君子以类族辨物", attribute: "和谐" },
+            { name: "大有卦", symbol: "䷍", meaning: "火在天上，大有，君子以遏恶扬善", attribute: "丰盛" }
+        ];
+
+        // 五行属性
+        const fiveElements = ["金", "木", "水", "火", "土"];
+        
+        // 字形分析数据库
+        const characterAnalysis = {
+            "刚": { element: "金", trait: "刚毅果决", career: "军事、法律、工程" },
+            "柔": { element: "水", trait: "温和谦让", career: "文艺、教育、护理" },
+            "明": { element: "火", trait: "智慧开朗", career: "媒体、创意、科技" },
+            "静": { element: "水", trait: "沉静内敛", career: "研究、写作、艺术" },
+            "强": { element: "木", trait: "积极进取", career: "商业、体育、创业" },
+            "美": { element: "金", trait: "追求完美", career: "设计、时尚、美学" },
+            "智": { element: "水", trait: "聪慧理性", career: "科研、分析、咨询" },
+            "慧": { element: "火", trait: "灵秀敏锐", career: "教育、心理、创新" },
+            "德": { element: "土", trait: "诚信稳重", career: "管理、服务、公益" },
+            "仁": { element: "木", trait: "善良宽厚", career: "医疗、教育、慈善" },
+            "义": { element: "金", trait: "正直正义", career: "执法、军警、维权" },
+            "礼": { element: "火", trait: "文明礼貌", career: "礼仪、外交、服务" },
+            "信": { element: "土", trait: "诚实可靠", career: "金融、法律、顾问" },
+            "勇": { element: "火", trait: "勇敢无畏", career: "创业、冒险、竞技" },
+            "谋": { element: "水", trait: "深思熟虑", career: "策划、咨询、管理" },
+            "志": { element: "火", trait: "志向远大", career: "创业、领导、创新" },
+            "行": { element: "木", trait: "实践行动", career: "执行、运营、技术" },
+            "思": { element: "水", trait: "理性思考", career: "研究、分析、创作" },
+            "文": { element: "水", trait: "文雅博学", career: "文学、教育、媒体" },
+            "武": { element: "金", trait: "威武果断", career: "军事、体育、安保" },
+            "春": { element: "木", trait: "生机勃勃", career: "农业、园艺、教育" },
+            "夏": { element: "火", trait: "热情奔放", career: "娱乐、旅游、销售" },
+            "秋": { element: "金", trait: "收获成熟", career: "金融、贸易、管理" },
+            "冬": { element: "水", trait: "深沉内敛", career: "研究、写作、艺术" },
+            "东": { element: "木", trait: "朝气向上", career: "创业、管理、发展" },
+            "南": { element: "火", trait: "光明温暖", career: "服务、教育、公益" },
+            "西": { element: "金", trait: "收获成就", career: "金融、贸易、投资" },
+            "北": { element: "水", trait: "深邃智慧", career: "研究、科技、创新" },
+            "山": { element: "土", trait: "稳重可靠", career: "建筑、地质、工程" },
+            "水": { element: "水", trait: "灵动适应", career: "贸易、交通、传媒" },
+            "风": { element: "木", trait: "自由飘逸", career: "创意、艺术、营销" },
+            "云": { element: "水", trait: "变幻莫测", career: "创意、科技、投资" },
+            "雨": { element: "水", trait: "滋润万物", career: "教育、医疗、服务" },
+            "雪": { element: "水", trait: "纯洁高雅", career: "艺术、文学、设计" },
+            "月": { element: "水", trait: "阴柔内秀", career: "艺术、文学、医疗" },
+            "星": { element: "火", trait: "闪耀璀璨", career: "娱乐、媒体、创业" },
+            "日": { element: "火", trait: "光明正大", career: "领导、管理、政治" },
+            "天": { element: "火", trait: "胸怀大志", career: "创业、航空、科研" },
+            "地": { element: "土", trait: "脚踏实地", career: "农业、建筑、地质" },
+            "人": { element: "土", trait: "以人为本", career: "服务、教育、管理" },
+            "心": { element: "火", trait: "真诚热情", career: "服务、医疗、教育" },
+            "手": { element: "木", trait: "勤劳灵活", career: "手工、技术、医疗" },
+            "目": { element: "火", trait: "明察秋毫", career: "观察、质检、分析" },
+            "口": { element: "金", trait: "能言善辩", career: "销售、演讲、公关" },
+            "耳": { element: "水", trait: "善于倾听", career: "咨询、服务、调解" },
+            "足": { element: "木", trait: "行走四方", career: "旅游、销售、物流" }
+        };
+
+        // 姓氏特征分析
+        const surnameTraits = {
+            "王": { trait: "王者风范", element: "土", tendency: "领导力强，有统治欲望" },
+            "李": { trait: "桃李芬芳", element: "木", tendency: "文雅有礼，富有学识" },
+            "张": { trait: "开张有度", element: "火", tendency: "性格开朗，善于交际" },
+            "刘": { trait: "文武双全", element: "金", tendency: "多才多艺，适应性强" },
+            "陈": { trait: "陈古出新", element: "土", tendency: "稳重保守，但能创新" },
+            "杨": { trait: "杨柳依依", element: "木", tendency: "性格柔顺，适应力强" },
+            "赵": { trait: "赵璧连城", element: "金", tendency: "珍惜友情，重视品质" },
+            "黄": { trait: "黄道吉日", element: "土", tendency: "重视时机，善于选择" },
+            "周": { trait: "周而复始", element: "水", tendency: "循环渐进，持之以恒" },
+            "吴": { trait: "吴越春秋", element: "木", tendency: "历史感强，文化底蕴深" },
+            "徐": { trait: "徐图缓进", element: "土", tendency: "稳扎稳打，不急不躁" },
+            "孙": { trait: "子孙满堂", element: "木", tendency: "重视家庭，传承意识强" },
+            "胡": { trait: "胡服骑射", element: "火", tendency: "勇于创新，不拘一格" },
+            "朱": { trait: "朱砂点墨", element: "火", tendency: "艺术天赋，色彩感强" },
+            "高": { trait: "高瞻远瞩", element: "木", tendency: "志向远大，目光长远" },
+            "林": { trait: "林下之风", element: "木", tendency: "自然洒脱，追求自由" },
+            "何": { trait: "何乐不为", element: "金", tendency: "乐观积极，乐于助人" },
+            "郭": { trait: "郭隗献燕", element: "土", tendency: "识才善用，人脉广泛" },
+            "马": { trait: "马到成功", element: "火", tendency: "行动迅速，效率很高" },
+            "罗": { trait: "罗网天下", element: "火", tendency: "交际广泛，人缘很好" }
+        };
+
+        // 个性化建议生成器
+        function generatePersonalizedAdvice(name, traits, elements) {
+            const adviceList = [];
+            
+            // 基于性格的建议
+            if (traits.includes("刚毅")) {
+                adviceList.push("性格刚毅是优点，但需学会变通，避免过于固执");
+            }
+            if (traits.includes("温和")) {
+                adviceList.push("温和的性格容易获得他人信任，要适当展现自己的主张");
+            }
+            if (traits.includes("聪慧")) {
+                adviceList.push("智慧过人，建议多承担领导和决策角色");
+            }
+            if (traits.includes("稳重")) {
+                adviceList.push("稳重可靠，适合从事管理或专业技术工作");
+            }
+            
+            // 基于五行的建议
+            if (elements.includes("火") && elements.includes("水")) {
+                adviceList.push("水火相济，性格有激情也有理性，要平衡两者关系");
+            }
+            if (elements.includes("金") && elements.includes("木")) {
+                adviceList.push("金木相克，做事要有原则但也要懂得灵活");
+            }
+            
+            // 基于名字长度的建议
+            if (name.length <= 2) {
+                adviceList.push("名字简洁有力，适合直接明确的沟通方式");
+            } else {
+                adviceList.push("名字较为复杂，思维深度较好，适合分析研究类工作");
+            }
+            
+            // 基于名字结构的建议
+            if (name.length >= 3 && characterAnalysis[name[1]]) {
+                const midChar = characterAnalysis[name[1]];
+                if (midChar.career) {
+                    adviceList.push(`中间字"${name[1]}"寓意${midChar.career}相关领域发展`);
+                }
+            }
+            
+            return adviceList.slice(0, 3);
+        }
+
+        // 周易AI分析函数
+        function zhouYiAnalysis(name, isPreset = false, presetEvaluation = "") {
+            // 显示AI分析指示器
+            document.getElementById('aiIndicator').style.display = 'flex';
+            document.getElementById('resultType').textContent = '青山AI分析';
+            document.getElementById('result').innerHTML = '<div style="text-align: center; padding: 50px;">青山AI正在分析"<strong>' + name + '</strong>"的命理...</div>';
+            document.getElementById('result').classList.add('loading');
+            
+            // 模拟AI分析过程（延时效果）
+            setTimeout(() => {
+                // 基于姓名的哈希生成确定性分析结果
+                let hash = 0;
+                for (let i = 0; i < name.length; i++) {
+                    hash = (hash << 5) - hash + name.charCodeAt(i);
+                    hash |= 0; // 转换为32位整数
+                }
+                
+                // 取绝对值确保正数
+                hash = Math.abs(hash);
+                
+                // 选择卦象
+                const hexagram = zhouYiHexagrams[hash % zhouYiHexagrams.length];
+                
+                // 五行分析
+                const element1 = fiveElements[hash % fiveElements.length];
+                const element2 = fiveElements[(hash + 1) % fiveElements.length];
+                
+                // 深度分析每个字
+                let charAnalysis = [];
+                let foundElements = [];
+                let foundTraits = [];
+                
+                for (let i = 0; i < name.length; i++) {
+                    const char = name[i];
+                    if (characterAnalysis[char]) {
+                        charAnalysis.push({
+                            char: char,
+                            analysis: characterAnalysis[char]
+                        });
+                        foundElements.push(characterAnalysis[char].element);
+                        foundTraits.push(characterAnalysis[char].trait);
+                    }
+                }
+                
+                // 姓氏分析
+                let surnameInfo = null;
+                const surname = name.charAt(0);
+                if (surnameTraits[surname]) {
+                    surnameInfo = surnameTraits[surname];
+                }
+                
+                // 基于真实分析生成性格
+                let personalityDesc = "";
+                if (charAnalysis.length > 0) {
+                    personalityDesc = charAnalysis.map(item => 
+                        `字"${item.char}"体现${item.analysis.trait}特质`
+                    ).join("，");
+                } else {
+                    // 如果没有特定分析，使用基础五行
+                    personalityDesc = `${name}蕴含${element1}性、${element2}性的双重特质`;
+                }
+                
+                // 生成个性化运势
+                let fortune = "";
+                if (foundElements.includes("火") && foundElements.includes("水")) {
+                    fortune = "水火既济，运势起伏较大但转机多，中年后趋于稳定";
+                } else if (foundElements.includes("金") && foundElements.includes("木")) {
+                    fortune = "金木相克，早年多有挑战，中年通过努力获得成就";
+                } else if (foundElements.includes("土") && foundElements.length === 1) {
+                    fortune = "土性专一，运势稳中有升，适合长期发展规划";
+                } else {
+                    // 使用基础运势
+                    const baseFortunes = [
+                        "早年平顺，中年发达，晚年安康",
+                        "早年坎坷，中年转运，晚年幸福", 
+                        "大器晚成，中年后渐入佳境",
+                        "少年得志，中年守成，晚年享福"
+                    ];
+                    fortune = baseFortunes[hash % baseFortunes.length];
+                }
+                
+                // 生成个性化建议
+                const personalizedAdvice = generatePersonalizedAdvice(name, foundTraits, foundElements);
+                
+                // 天干地支
+                const heavenlyStems = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+                const earthlyBranches = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+                
+                const stem = heavenlyStems[hash % heavenlyStems.length];
+                const branch = earthlyBranches[hash % earthlyBranches.length];
+                
+                // 五行生克关系
+                const elementRelations = {
+                    "金克木": "主性格刚毅，但需注意人际和谐",
+                    "木克土": "主有开拓精神，但需防根基不稳",
+                    "土克水": "主稳重踏实，但需防思维僵化",
+                    "水克火": "主智慧聪颖，但需防情绪波动",
+                    "火克金": "主热情主动，但需防急躁冒进",
+                    "金生水": "主才思敏捷，多有贵人相助",
+                    "水生木": "主成长迅速，事业有发展空间",
+                    "木生火": "主精力旺盛，易获他人支持",
+                    "火生土": "主踏实可靠，积累方能成事",
+                    "土生金": "主基础稳固，财富逐步积累"
+                };
+                
+                const elementKeys = Object.keys(elementRelations);
+                const elementRelation = elementRelations[elementKeys[hash % elementKeys.length]];
+                
+                // 生成分析结果
+                let analysis = `姓名：${name}\n\n`;
+                analysis += `【天干地支】\n`;
+                analysis += `${name}之名，天干为${stem}，地支为${branch}。${stem}${branch}相配，主${hash % 2 === 0 ? "阳" : "阴"}性特质明显。\n\n`;
+                
+                analysis += `【字形深度分析】\n`;
+                if (surnameInfo) {
+                    analysis += `姓氏"${surname}"：${surnameInfo.trait}，${surnameInfo.tendency}。\n`;
+                }
+                if (charAnalysis.length > 0) {
+                    charAnalysis.forEach(item => {
+                        analysis += `名字"${item.char}"：五行属${item.analysis.element}，体现${item.analysis.trait}，适合${item.analysis.career}领域。\n`;
+                    });
+                } else {
+                    analysis += `${name.charAt(0)}属${element1}，${name.length > 1 ? name.charAt(name.length-1) : name.charAt(0)}属${element2}。\n`;
+                    analysis += `${element1}${element2}相${hash % 3 === 0 ? "生" : hash % 3 === 1 ? "克" : "和"}，${elementRelation}。\n`;
+                }
+                analysis += `\n`;
+                
+                analysis += `【性格特征】\n`;
+                if (isPreset && presetEvaluation) {
+                    analysis += `${presetEvaluation}\n\n`;
+                } else {
+                    analysis += `通过字形分析，${personalityDesc}。\n`;
+                    
+                    // 添加更深层的性格分析
+                    if (foundTraits.includes("刚毅") && foundTraits.includes("温和")) {
+                        analysis += `性格刚柔并济，既有原则性又有包容心，是难得的平衡性格。\n`;
+                    } else if (foundTraits.includes("聪慧") || foundTraits.includes("智慧")) {
+                        analysis += `天资聪颖，学习能力强，适合从事知识密集型工作。\n`;
+                    } else if (foundTraits.includes("稳重")) {
+                        analysis += `性格稳重踏实，做事可靠，是团队中值得信赖的核心力量。\n`;
+                    }
+                    analysis += `\n`;
+                }
+                
+                analysis += `【卦象解析】\n`;
+                analysis += `得"${hexagram.name}" ${hexagram.symbol}，${hexagram.meaning}。\n`;
+                
+                // 结合实际分析卦象
+                if (charAnalysis.length > 0) {
+                    const mainElement = foundElements[0];
+                    if (mainElement === "火") {
+                        analysis += `此卦与性格相符，${hexagram.attribute}特性得到加强，${hash % 2 === 0 ? "事业发展潜力巨大" : "人缘关系处理得当"}。\n`;
+                    } else if (mainElement === "水") {
+                        analysis += `此卦补充性格中的流动性，${hexagram.attribute}有助于${hash % 2 === 0 ? "化解困难" : "积蓄力量"}。\n`;
+                    }
+                } else {
+                    analysis += `此卦象征${hexagram.attribute}，${hash % 2 === 0 ? "主事业有开拓之象" : "主人生有守成之机"}。\n`;
+                }
+                analysis += `\n`;
+                
+                analysis += `【运势走向】\n`;
+                analysis += `${fortune}。\n`;
+                
+                // 根据名字特征细化运势
+                if (name.length >= 3 && charAnalysis.length >= 2) {
+                    analysis += `名字结构丰富，人生层次感强，经历会比同龄人更加丰富多彩。\n`;
+                }
+                if (foundElements.filter(e => e === "火").length >= 2) {
+                    analysis += `火性较重，要注意控制脾气，避免因冲动影响运势。\n`;
+                }
+                analysis += `\n`;
+                
+                analysis += `【精准建议】\n`;
+                personalizedAdvice.forEach((advice, index) => {
+                    analysis += `${index + 1}. ${advice}\n`;
+                });
+                analysis += `\n`;
+                
+                analysis += `【综合评价】\n`;
+                
+                // 基于实际分析的综合评价
+                if (charAnalysis.length >= 2) {
+                    analysis += `${name}之名，每个字都有深刻寓意，名字内涵丰富，整体评价为${hash % 3 === 0 ? "上佳" : hash % 3 === 1 ? "良好" : "中等"}。\n`;
+                    if (foundElements.length >= 3) {
+                        analysis += `五行涵盖较广，适应能力强，能够应对各种人生挑战。\n`;
+                    }
+                } else if (charAnalysis.length === 1) {
+                    analysis += `${name}之名，有明确的性格指向，${charAnalysis[0].char}字体现${charAnalysis[0].analysis.trait}特质，整体评价为${hash % 3 === 0 ? "良好" : "中等"}。\n`;
+                } else {
+                    analysis += `${name}之名，数理搭配${hash % 10 + 1}吉${hash % 5 + 1}凶，整体${hash % 3 === 0 ? "上吉" : hash % 3 === 1 ? "中平" : "小凶"}。\n`;
+                }
+                
+                // 个性化注意事项
+                if (foundElements.includes("火")) {
+                    analysis += `需注意控制情绪，保持冷静思考，方能更好地发挥才能。\n`;
+                }
+                if (foundElements.includes("金")) {
+                    analysis += `理财意识较强，但要注意投资风险，避免过于冒险。\n`;
+                }
+                if (foundElements.includes("木")) {
+                    analysis += `成长潜力大，要持续学习进步，才能抓住发展机遇。\n`;
+                }
+                analysis += `\n`;
+                
+                analysis += `*本分析基于周易算法生成，仅供娱乐参考*`;
+                
+                // 显示结果
+                document.getElementById('aiIndicator').style.display = 'none';
+                document.getElementById('result').classList.remove('loading');
+                document.getElementById('result').textContent = analysis;
+            }, 1500); // 模拟分析时间
+        }
+
+        // 主评价函数
+        function evaluateName() {
+            const nameInput = document.getElementById('nameInput');
+            const resultDiv = document.getElementById('result');
+            const resultType = document.getElementById('resultType');
+            const name = nameInput.value.trim();
+
+            if (!name) {
+                resultType.textContent = "输入错误";
+                resultDiv.textContent = "请输入姓名以获取命理分析。";
+                return;
+            }
+
+            // 检查是否是预设姓名
+            if (presetEvaluations.hasOwnProperty(name)) {
+                // 使用周易AI分析，并传入预设评价
+                zhouYiAnalysis(name, true, presetEvaluations[name]);
+            } else {
+                // 使用周易AI分析普通姓名
+                zhouYiAnalysis(name, false, "");
+            }
+        }
+
+        // 允许按回车键触发评价
+        document.getElementById('nameInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                evaluateName();
+            }
+        });
+
+        // 页面加载时聚焦输入框
+        window.onload = function() {
+            document.getElementById('nameInput').focus();
+        };
+    </script>
+</body>
+</html>
